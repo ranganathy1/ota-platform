@@ -1,4 +1,4 @@
-name: CI
+name: Github-CI
 
 on:
     push:
@@ -6,10 +6,23 @@ on:
     pull_request:
 
 jobs:
-    tests:
-        runs-on: ubuntu-latest
+    build:
+        runs-on: espressif/idf:v5.3
         steps:
-            - uses: actions/checkout@v4
-            - name: run hello
-              run: echo "Hello World"
+         - uses: actions/checkout@v4
+         - name: build
+           run: |
+            . $IDF_PATH/export.sh
+            idf.py build
+         - name: store artifact
+           uses: actions/upload-artifact@v4
+           with:
+            name: firmware
+            path: |
+                firmware/build/hello_world.bin, 
+                firmware/build/bootloader/bootloader.bin,
+                firmware/build/partition_table/partition-table.bin
 
+           
+
+        
